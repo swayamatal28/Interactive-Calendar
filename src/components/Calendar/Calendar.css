@@ -1,0 +1,274 @@
+.calendar {
+  padding: 24px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.current-month {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  min-width: 200px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: var(--accent-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.nav-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.today-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.today-btn:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+}
+
+.range-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--range-bg);
+  border-radius: 8px;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.range-text {
+  font-size: 0.875rem;
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+.clear-btn {
+  padding: 4px 12px;
+  border: none;
+  background: var(--accent-primary);
+  color: white;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: var(--accent-hover);
+}
+
+.calendar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.day {
+  aspect-ratio: 1;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.day:hover:not(.selected):not(.in-range) {
+  background: var(--bg-tertiary);
+}
+
+.day-number {
+  position: relative;
+  z-index: 1;
+}
+
+.day.other-month {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.day.weekend {
+  color: var(--accent-primary);
+}
+
+.day.weekend.other-month {
+  opacity: 0.4;
+}
+
+.day.today {
+  background: var(--today-bg);
+  color: var(--today-text);
+  font-weight: 600;
+}
+
+.day.today:hover {
+  background: var(--accent-hover);
+}
+
+.day.selected {
+  background: var(--accent-primary);
+  color: white;
+  font-weight: 600;
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(139, 115, 85, 0.4);
+}
+
+.day.in-range {
+  background: var(--range-bg);
+  color: var(--text-primary);
+  border-radius: 0;
+}
+
+.day.range-start {
+  border-radius: 8px 0 0 8px;
+}
+
+.day.range-end {
+  border-radius: 0 8px 8px 0;
+}
+
+.day.range-start.range-end {
+  border-radius: 8px;
+}
+
+.calendar-footer {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendar {
+    padding: 16px;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .current-month {
+    font-size: 1.25rem;
+    min-width: auto;
+  }
+
+  .day {
+    font-size: 0.8rem;
+  }
+
+  .weekday {
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar {
+    padding: 12px;
+  }
+
+  .nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .day {
+    font-size: 0.75rem;
+    border-radius: 6px;
+  }
+
+  .day.range-start {
+    border-radius: 6px 0 0 6px;
+  }
+
+  .day.range-end {
+    border-radius: 0 6px 6px 0;
+  }
+}
